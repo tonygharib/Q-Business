@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: Bedrock Nova Assistant API
+  version: 1.0.0
+  description: Use this plugin when the user specifically asks to talk to Nova Pro or when they want responses from the Bedrock Nova Pro model. Pass the user's question as the 'prompt' parameter.
+servers:
+  - url: https://9ld9bd5bkf.execute-api.us-east-1.amazonaws.com/dev
+paths:
+  /prompt01:
+    get:
+      summary: Send prompt to Bedrock Nova Pro LLM
+      description: Sends a prompt to the Bedrock Nova Pro model and returns the response
+      operationId: sendPromptToNovaPro
+      parameters:
+        - name: prompt
+          in: query
+          required: true
+          description: The prompt/question to send to the Bedrock Nova Pro model
+          schema:
+            type: string
+            example: "Who are you?"
+      responses:
+        '200':
+          description: Successful response from Nova Pro
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                    description: The response from Nova Pro
+                  metadata:
+                    type: object
+                    description: Additional information
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
